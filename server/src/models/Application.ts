@@ -14,7 +14,7 @@ const interviewSchema = new Schema(
     }
 )
 
-const STATUSES = ['wishlist', 'applied', 'interview', 'offer', 'rejected']
+export const STATUSES = ['wishlist', 'applied', 'interview', 'offer', 'rejected']
 
 const statusHistorySchema = new Schema({
   from: { type: String, enum: STATUSES },
@@ -22,7 +22,7 @@ const statusHistorySchema = new Schema({
   changedAt: { type: Date, default: Date.now },
 });
 
-const SOURCES = ['linkedin', 'naukri', 'referral', 'company_site', 'other']
+export const SOURCES = ['linkedin', 'naukri', 'referral', 'company_site', 'other']
 
 const applicationSchema = new Schema({
     company: { type: String, required: true },
