@@ -18,7 +18,12 @@ const createSchema = z.object({
     location: z.string().trim().optional(),
     salaryRange: z.string().trim().optional(),
     jobLink: z.url({ protocol: /^https?$/ }).optional(),
-    appliedOn: z.coerce.date().optional(),
+    // Only ISO strings ("2026-05-01" or "2026-05-01T10:00:00Z"). z.coerce.date() would
+    // turn null or 0 into 1 Jan 1970 instead of rejecting them.
+    appliedOn: z
+        .union([z.iso.date(), z.iso.datetime({ offset: true })])
+        .transform((s) => new Date(s))
+        .optional(),
 });
 
 router.post("/", async (req, res) => {
